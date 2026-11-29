@@ -54,6 +54,7 @@ public class Dialolguescript : MonoBehaviour
     // true = the good ending was reached so not happening again
     private bool goodEndingReached = false;
     private bool playerInRange = false;   // true while the player is standing inside the trigger area
+    private bool LockMouse = false;
 
     void Awake()
     {
@@ -125,6 +126,14 @@ public class Dialolguescript : MonoBehaviour
             dialogueBox.SetActive(true);
             ShowGreeting();
         }
+        if (LockMouse = false)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
     }
 
     // step by step dialouge
@@ -133,6 +142,7 @@ public class Dialolguescript : MonoBehaviour
     {
         state = State.Greeting;
         TypeText(greeting, onFinished: ShowWeatherChoice);
+
     }
     // jack asking about weather
     void ShowWeatherChoice()
@@ -177,6 +187,7 @@ public class Dialolguescript : MonoBehaviour
         HideChoices();
         goodEndingReached = false;  // bad ending -> the conversation can happen again
         TypeText(lineEnd, onFinished: EndConversation);
+        LockMouse = true;
 
     }
 
@@ -184,6 +195,7 @@ public class Dialolguescript : MonoBehaviour
     void EndConversation()
     {
         StartCoroutine(CloseAfterDelay());
+        LockMouse = true;
     }
 
     IEnumerator CloseAfterDelay()
