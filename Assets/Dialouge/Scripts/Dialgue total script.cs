@@ -133,6 +133,11 @@ public class Dialolguescript : MonoBehaviour
     {
         state = State.Greeting;
         TypeText(greeting, onFinished: ShowWeatherChoice);
+<<<<<<< Updated upstream
+=======
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+>>>>>>> Stashed changes
     }
     // jack asking about weather
     void ShowWeatherChoice()
@@ -184,6 +189,11 @@ public class Dialolguescript : MonoBehaviour
     void EndConversation()
     {
         StartCoroutine(CloseAfterDelay());
+<<<<<<< Updated upstream
+=======
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+>>>>>>> Stashed changes
     }
 
     IEnumerator CloseAfterDelay()
