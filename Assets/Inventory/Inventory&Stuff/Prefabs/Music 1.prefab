@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4813409686974836811}
   m_Layer: 5
   m_Name: Music 1
-  m_TagString: Untagged
+  m_TagString: Disk
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
