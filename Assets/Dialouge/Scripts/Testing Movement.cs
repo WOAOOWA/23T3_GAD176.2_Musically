@@ -82,8 +82,8 @@ public class TestingMovement : MonoBehaviour
 
     private void Start()
     {
-       
-        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
 
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotation;
