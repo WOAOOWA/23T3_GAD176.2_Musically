@@ -13,10 +13,9 @@ GameObject:
   - component: {fileID: 7696540691608757712}
   - component: {fileID: 7487053842722742611}
   - component: {fileID: 4813409686974836811}
-  - component: {fileID: -5041037888927907056}
   m_Layer: 5
   m_Name: Music 1
-  m_TagString: Disk
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,16 +102,3 @@ MonoBehaviour:
   cursorLock: 0
   inventoryUI: {fileID: 1311053533943112533, guid: 5bce1138807cc23489cb34b2548e8dc0, type: 3}
   canvas: {fileID: 3152877473465320950, guid: f58d870881382cd4680be4592f795236, type: 3}
---- !u!114 &-5041037888927907056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4574691033331239196}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 507c45d37121a3f47bc9a549d07b761b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemID: Music 1
