@@ -2778,8 +2778,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 2.3727117
+  m_Center: {x: -0.8727116, y: 0, z: 0}
 --- !u!136 &427352849
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -8576,8 +8576,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 2.6474566
+  m_Center: {x: -1.1474566, y: 0, z: 0}
 --- !u!1 &1360961869 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 07522e55f2be66043bf05ef82d16074e, type: 3}
@@ -9991,7 +9991,7 @@ Transform:
   m_GameObject: {fileID: 1669254895}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.083705, y: -3.3999383, z: -2.9062142}
+  m_LocalPosition: {x: 6.49, y: -3.3999383, z: -2.9062142}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11746,8 +11746,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 2.5020347
+  m_Center: {x: -1.0020347, y: 0, z: 0}
 --- !u!114 &1883599531
 MonoBehaviour:
   m_ObjectHideFlags: 0
