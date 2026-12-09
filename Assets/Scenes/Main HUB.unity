@@ -7612,15 +7612,15 @@ MonoBehaviour:
   selectedItem: 0
   playerReach: 10
   throwItem_gameobject: {fileID: 0}
-  throwItemKey: 0
-  pickItemKey: 0
-  Music_1: {fileID: 0}
-  Music_2: {fileID: 0}
-  Music_3: {fileID: 0}
+  throwItemKey: 116
+  pickItemKey: 102
+  Music_1: {fileID: 6102755487123374510, guid: 7b743c6011cb03e4280e7e80e022d23c, type: 3}
+  Music_2: {fileID: 7869714954788468750, guid: 8877bbd547d98524a84f89785b28933c, type: 3}
+  Music_3: {fileID: 2770045118548929589, guid: 702afd8dcef30d6499273b7a26a9228d, type: 3}
   Music_1_prefab: {fileID: 4574691033331239196, guid: 7eb46a0803fb4514db6ec97481c94568, type: 3}
   Music_2_prefab: {fileID: 3196493733404765609, guid: b8b3750f67fc90346897db0521d6d524, type: 3}
   Music_3_prefab: {fileID: 7155138984102773078, guid: 8739882079fafcb4fb179cb2992402d3, type: 3}
-  cam: {fileID: 0}
+  cam: {fileID: 1412856569}
   pickUpItem_gameobject: {fileID: 0}
 --- !u!82 &1412856573
 AudioSource:
