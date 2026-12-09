@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 
-public class Dialolguescript : MonoBehaviour
+public class BobDialogue : MonoBehaviour
 {
     // my textbox
     public TextMeshProUGUI textCompment;
@@ -19,38 +19,34 @@ public class Dialolguescript : MonoBehaviour
     public Button optionBButton;
 
     // starting line
-    public string greeting = "Jack: hello there lovely weather here ain't it";
+    public string greeting = "Bob: hello, do you like butterflies?";
 
     // 1st question
-    public string weatherOption1 = "Yes, indeed the weather is lovely";
-    public string weatherOption2 = "It seems alright i guess";
+    public string likeOption1 = "Yes, i love them";
+    public string likeOption2 = "No, i don't like them";
 
-    // replies to the answer of the 1st question
-    public string replyGoodMood = "Jack: Yup, and im in a good mood so you can take this music disk i have lying around.";
-    public string replyBadMood = "Jack: Ouch, you in a bad mood or something?";
+    // reply when the player says no (bad)
+    public string replyNo = "Bob: Alright, you can leave.";
 
-    // player thanks Jack (good)
-    public string thanksOption1 = "Thank you kind soul";
-    public string thanksOption2 = "Oh dang thank you";
+    // reply when the player says yes
+    public string replyYes = "Bob: which colour is your favourite?";
 
-    //final line (good)
-    public string replyNoProblem = "Jack: No problem";
+    // 2nd question (colour)
+    public string colourOption1 = "Orange";
+    public string colourOption2 = "Blue";
 
-    // players final responding line that ends convo (bad)
-    public string leaveOption1 = "Yeah, ill just take my leave";
-    public string leaveOption2 = "Bro why did i bother even talking to you.";
+    //final lines (good)
+    public string replyOrange = "Bob: Same, i love Orange butterflies alot! Here take this disk!";
+    public string replyBlue = "Bob: hmm, i prefer orange butterflies but still blue is pretty cool. Here take this disk!";
 
-    // final line(bad)
-    public string lineEnd = "Jack: . . .?";
-
-    private enum State { Idle, WaitingForE, Greeting, WeatherChoice, Reply, ThanksChoice, LeaveChoice, Finished }
+    private enum State { Idle, WaitingForE, Greeting, ButterflyChoice, Reply, ColourChoice, Finished }
     private State state = State.Idle;
 
     private Coroutine typingRoutine;
     private TMP_Text optionALabel;
     private TMP_Text optionBLabel;
 
-    // false = the conversation can happen 
+    // false = the conversation can happen
     // true = the good ending was reached so not happening again
     private bool goodEndingReached = false;
     private bool playerInRange = false;   // true while the player is standing inside the trigger area
@@ -96,12 +92,12 @@ public class Dialolguescript : MonoBehaviour
         if (other.CompareTag("Player")) PlayerLeft();
     }
 
-    // player walks up to Jack making the E key pop up
+    // player walks up to Bob making the E key pop up
     void PlayerEntered()
     {
         playerInRange = true;
         if (goodEndingReached) return;     // good ending already done means no more pressing E text
-        if (state != State.Idle) return;   
+        if (state != State.Idle) return;
         promptObject.SetActive(true);
         state = State.WaitingForE;
     }
@@ -115,11 +111,11 @@ public class Dialolguescript : MonoBehaviour
         state = State.Idle;
     }
 
-    // waiting for E key
+    // waiting for E key (and the dialogue box isn't already open for someone else)
     void Update()
     {
 
-        if (!goodEndingReached && state == State.WaitingForE && Input.GetKeyDown(KeyCode.E))
+        if (!goodEndingReached && state == State.WaitingForE && !dialogueBox.activeSelf && Input.GetKeyDown(KeyCode.E))
         {
             promptObject.SetActive(false);
             dialogueBox.SetActive(true);
@@ -132,58 +128,57 @@ public class Dialolguescript : MonoBehaviour
     void ShowGreeting()
     {
         state = State.Greeting;
-        TypeText(greeting, onFinished: ShowWeatherChoice);
+        TypeText(greeting, onFinished: ShowButterflyChoice);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
-    // jack asking about weather
-    void ShowWeatherChoice()
+    // bob asking about butterflies
+    void ShowButterflyChoice()
     {
-        state = State.WeatherChoice;
-        ShowChoices(weatherOption1, weatherOption2);
+        state = State.ButterflyChoice;
+        ShowChoices(likeOption1, likeOption2);
     }
 
-    // good jack reply
+    // bob reply
     void ShowReply(string line, System.Action next)
     {
         state = State.Reply;
         HideChoices();
         TypeText(line, onFinished: next);
     }
-    // good player reply (showing 2 good buttons)
+    // player picks a colour (showing 2 buttons)
 
-    void ShowThanksChoice()
+    void ShowColourChoice()
     {
-        state = State.ThanksChoice;
-        ShowChoices(thanksOption1, thanksOption2);
+        state = State.ColourChoice;
+        ShowChoices(colourOption1, colourOption2);
     }
-    // bad reply (showing 2 bad buttons)
-    void ShowLeaveChoice()
-    {
-        state = State.LeaveChoice;
-        ShowChoices(leaveOption1, leaveOption2);
-    }
-    // after either good button is pressed
-    void ShowNoProblem()
+    // after either colour is picked
+    void ShowGoodEnd(string line)
     {
         state = State.Finished;
         HideChoices();
         goodEndingReached = true;   // good ending which allows me to stop the conversation from happening once the good ending has been reached
-        TypeText(replyNoProblem, onFinished: EndConversation);
+        TypeText(line, onFinished: EndConversation);
 
     }
 
-    void ShowEnd()
+    // bad ending, player doesn't like butterflies
+    void ShowEnd(string line)
     {
         state = State.Finished;
         HideChoices();
-        goodEndingReached = false;  // bad ending -> the conversation can happen again
-        TypeText(lineEnd, onFinished: EndConversation);
+        goodEndingReached = false;  // bad ending so convo can happen again
+        TypeText(line, onFinished: EndConversation);
 
     }
 
-    // conversation is over -> wait a moment so the last line can be read, then close the box
+    // ending conversation, waitin a bit then close dialogue
     void EndConversation()
     {
         StartCoroutine(CloseAfterDelay());
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     IEnumerator CloseAfterDelay()
@@ -192,50 +187,42 @@ public class Dialolguescript : MonoBehaviour
         textCompment.text = string.Empty;
         dialogueBox.SetActive(false);
 
-        // bad ending -> Jack can be talked to again
+        // bad ending -> Bob can be talked to again
         if (!goodEndingReached)
         {
             state = State.Idle;
-            if (playerInRange) PlayerEntered();   // still standing next to Jack -> show the E text again
+            if (playerInRange) PlayerEntered();   // still standing next to Bob -> show the E text again
         }
     }
 
-    // buttons good choices
+    // buttons 1st choices
 
     void OnOptionAPressed()
     {
-        if (state == State.WeatherChoice)
+        if (state == State.ButterflyChoice)
         {
-
-            ShowReply(replyGoodMood, ShowThanksChoice);
+            // "Yes, i love them"
+            ShowReply(replyYes, ShowColourChoice);
         }
-        else if (state == State.ThanksChoice)
+        else if (state == State.ColourChoice)
         {
-
-            ShowNoProblem();
-        }
-        else if (state == State.LeaveChoice)
-        {
-            ShowEnd();
+            // "Orange"
+            ShowGoodEnd(replyOrange);
         }
     }
-    // buttons bad choices
+    // buttons 2nd choices
 
     void OnOptionBPressed()
     {
-        if (state == State.WeatherChoice)
+        if (state == State.ButterflyChoice)
         {
-
-            ShowReply(replyBadMood, ShowLeaveChoice);
+            // "No, i don't like them"
+            ShowEnd(replyNo);
         }
-        else if (state == State.ThanksChoice)
+        else if (state == State.ColourChoice)
         {
-
-            ShowNoProblem();
-        }
-        else if (state == State.LeaveChoice)
-        {
-            ShowEnd();
+            // "Blue"
+            ShowGoodEnd(replyBlue);
         }
     }
 
