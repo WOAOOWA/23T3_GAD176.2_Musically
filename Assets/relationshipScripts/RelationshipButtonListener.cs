@@ -11,7 +11,7 @@ public class RelationshipButtonListener : MonoBehaviour
         // relationshipChange, round, npcIndex
     }
 
-    public ButtonPressedEvent OnRelationshipButtonPressed;
+    public ButtonPressedEvent OnRelationshipButtonPressed = new();
 
     private void Awake()
     {
