@@ -291,6 +291,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Music2
       objectReference: {fileID: 0}
+    - target: {fileID: 7869714954788468750, guid: 8877bbd547d98524a84f89785b28933c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -419,6 +423,10 @@ PrefabInstance:
     - target: {fileID: 2770045118548929589, guid: 702afd8dcef30d6499273b7a26a9228d, type: 3}
       propertyPath: m_Name
       value: Music3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770045118548929589, guid: 702afd8dcef30d6499273b7a26a9228d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6327653338212547040, guid: 702afd8dcef30d6499273b7a26a9228d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1399,6 +1407,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Music1
       objectReference: {fileID: 0}
+    - target: {fileID: 6102755487123374510, guid: 7b743c6011cb03e4280e7e80e022d23c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7857462987647777925, guid: 7b743c6011cb03e4280e7e80e022d23c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1544,6 +1556,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Capsule
       objectReference: {fileID: 0}
+    - target: {fileID: 4462059806048506684, guid: b15b0a6ebf6284e46aa06bf69e7ed2ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6547166348063279260, guid: b15b0a6ebf6284e46aa06bf69e7ed2ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5849696
@@ -1582,6 +1598,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6547166348063279260, guid: b15b0a6ebf6284e46aa06bf69e7ed2ba, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6787120051248498246, guid: b15b0a6ebf6284e46aa06bf69e7ed2ba, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8669030303856898470, guid: b15b0a6ebf6284e46aa06bf69e7ed2ba, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
