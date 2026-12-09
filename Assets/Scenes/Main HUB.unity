@@ -7564,12 +7564,6 @@ PrefabInstance:
       addedObject: {fileID: 1412856573}
     - targetCorrespondingSourceObject: {fileID: 8865775371364314389, guid: b223397c8749e7e4d8ef875031dc8752, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1412856572}
-    - targetCorrespondingSourceObject: {fileID: 8865775371364314389, guid: b223397c8749e7e4d8ef875031dc8752, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1412856571}
-    - targetCorrespondingSourceObject: {fileID: 8865775371364314389, guid: b223397c8749e7e4d8ef875031dc8752, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1412856570}
   m_SourcePrefab: {fileID: 100100000, guid: b223397c8749e7e4d8ef875031dc8752, type: 3}
 --- !u!136 &1412856566 stripped
@@ -7628,36 +7622,6 @@ MonoBehaviour:
   Music_3_prefab: {fileID: 0}
   cam: {fileID: 0}
   pickUpItem_gameobject: {fileID: 0}
---- !u!114 &1412856571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1412856567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9565f3065a5a67049b7d3a856586c368, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  handTransform: {fileID: 0}
-  audioController: {fileID: 0}
-  currentItem: {fileID: 0}
---- !u!114 &1412856572
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1412856567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca024ee87b195c74fa2ea1d4e7b3556d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  database: {fileID: 0}
-  audioSource: {fileID: 0}
-  currentItemID: 
 --- !u!82 &1412856573
 AudioSource:
   m_ObjectHideFlags: 0
