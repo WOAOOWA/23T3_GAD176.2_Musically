@@ -104,6 +104,7 @@ public class Dialolguescript : MonoBehaviour
         if (state != State.Idle) return;   
         promptObject.SetActive(true);
         state = State.WaitingForE;
+        
     }
 
     // player walks away before pressing E -> hide the text again
@@ -113,6 +114,7 @@ public class Dialolguescript : MonoBehaviour
         if (state != State.WaitingForE) return;
         promptObject.SetActive(false);
         state = State.Idle;
+
     }
 
     // waiting for E key
@@ -124,7 +126,18 @@ public class Dialolguescript : MonoBehaviour
             promptObject.SetActive(false);
             dialogueBox.SetActive(true);
             ShowGreeting();
+        
         }
+        /*
+        if (LockMouse = false)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        */
     }
 
     // step by step dialouge
@@ -133,6 +146,8 @@ public class Dialolguescript : MonoBehaviour
     {
         state = State.Greeting;
         TypeText(greeting, onFinished: ShowWeatherChoice);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
     // jack asking about weather
     void ShowWeatherChoice()
@@ -177,13 +192,16 @@ public class Dialolguescript : MonoBehaviour
         HideChoices();
         goodEndingReached = false;  // bad ending -> the conversation can happen again
         TypeText(lineEnd, onFinished: EndConversation);
-
+        //LockMouse = true;
+        
     }
 
     // conversation is over -> wait a moment so the last line can be read, then close the box
     void EndConversation()
     {
         StartCoroutine(CloseAfterDelay());
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     IEnumerator CloseAfterDelay()
